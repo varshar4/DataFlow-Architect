@@ -23,7 +23,7 @@ function App() {
 
         <button
           className="primary-button"
-          onClick={() => {
+          onClick={() => 
             alert("Pipeline Designer coming soon!")
           }
         >

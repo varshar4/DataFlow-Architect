@@ -1,4 +1,4 @@
-import { useCallback } from "react";
+import { useCallback, useState } from "react";
 
 import {
     ReactFlow,
@@ -9,9 +9,15 @@ import {
     useNodesState,
     useEdgesState,
     type Connection,
+    type Node,
+    type Edge,
 } from "@xyflow/react";
 
 import "@xyflow/react/dist/style.css";
+
+import ComponentSidebar from "./ComponentSidebar";
+
+import type { PipelineComponent } from "../types/pipeline"; 
 
 const initialNodes = [
     {
@@ -37,16 +43,45 @@ const initialEdges = [
 ];
 
 function PipelineCanvas() {
-    const [nodes, , onNodesChange] = useNodesState(initialNodes);
+    const [nodes, setNodes, onNodesChange] = useNodesState(initialNodes);
     const [edges, setEdges, onEdgesChange] = useEdgesState(initialEdges);
+    
+    const [nodeCounter, setNodeCounter] = useState(4); // Start from 4 since we have 3 initial nodes
 
     const onConnect = useCallback(
-        (connection: Connection) => setEdges((existingEdges) => addEdge(connection, existingEdges)),
+        (connection: Connection) => {
+            setEdges((existingEdges) => 
+                addEdge(connection, existingEdges)
+            );
+        },
         [setEdges]
     );
 
+    const addComponent = (component: PipelineComponent) => {
+        const newNode: Node = {
+            id: String(nodeCounter),
+
+            position: { 
+                x: 100 + (nodeCounter % 4) * 200, 
+                y: 250 + Math.floor(nodeCounter / 4) * 100,
+            },
+
+            data: { 
+                label: component.label,
+                componentType: component.type,
+            },
+        };
+
+        setNodes((existingNodes) => [
+            ...existingNodes, 
+            newNode,
+        ]);
+
+        setNodeCounter((current) => current + 1);
+    };
+
     return (
-        <div style={{ width: "100%", height: "500vh" }}>
+        <div className="pipeline-workspace">
             <ReactFlow
                 nodes={nodes}
                 edges={edges}

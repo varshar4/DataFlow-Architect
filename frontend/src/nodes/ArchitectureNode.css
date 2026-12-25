@@ -1,0 +1,57 @@
+.architecture-node {
+    width: 220px;
+    background: white;
+    border: 2px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 14px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.architecture-node-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.architecture-node-icon {
+    font-size: 28px;
+}
+
+.architecture-node-header strong {
+    display: block;
+    font-size: 14px;
+    color: #1e293b
+}
+
+.architecture-node-header small {
+    display: block;
+    margin-top: 4px;
+    font-size: 11px;
+    color: #64748b;
+}
+
+.architecture-node p {
+    margin-top: 12px;
+    margin-bottom: 0;
+    font-size: 11px;
+    color: #475569;
+    line-height: 1.5;
+}
+
+/* Category Colors */
+
+.architecture-node.data-source {
+    border-color: #2563eb;
+}
+
+.architecture-node.processing {
+    border-color: #9333ea;
+}
+
+.architecture-node.storage {
+    border-color: #059669;
+}
+
+.architecture-node.analytics {
+    border-color: #ea580c;
+}

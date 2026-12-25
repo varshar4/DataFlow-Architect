@@ -23,7 +23,7 @@ function ComponentSidebar({
                         className="component-item"
                         onClick={() => onAddComponent(component)}
                     >
-                        <strong>{component.label}</strong>
+                        <strong>{component.icon} {component.label}</strong>
 
                         <span>{component.category}</span>
                     </button>

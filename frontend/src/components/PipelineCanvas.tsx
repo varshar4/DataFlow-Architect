@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { useCallback, useRef } from "react";
 
 import {
     ReactFlow,
@@ -23,30 +23,40 @@ const initialNodes = [
     {
         id: "1",
         position: { x: 100, y: 100 },
-        data: { label: "SQL Database" },
+        data: { 
+            label: "SQL Database" ,
+            componentType: "sql-database",
+        },
     },
     {
         id: "2",
         position: { x: 400, y: 100 },
-        data: { label: "ETL Pipeline" },
+        data: { 
+            label: "ETL Pipeline" ,
+            componentType: "etl",
+        },
     },
     {
         id: "3",
         position: { x: 700, y: 100 },
-        data: { label: "Lakehouse" },
+        data: { 
+            label: "Lakehouse" ,
+            componentType: "lakehouse",
+        },
     },
 ];
 
-const initialEdges = [
+const initialEdges: Edge[] = [
     { id: "e1-2", source: "1", target: "2" },
     { id: "e2-3", source: "2", target: "3" },
 ];
 
 function PipelineCanvas() {
-    const [nodes, setNodes, onNodesChange] = useNodesState(initialNodes);
-    const [edges, setEdges, onEdgesChange] = useEdgesState(initialEdges);
+    const [nodes, setNodes, onNodesChange] = useNodesState<Node>(initialNodes);
     
-    const [nodeCounter, setNodeCounter] = useState(4); // Start from 4 since we have 3 initial nodes
+    const [edges, setEdges, onEdgesChange] = useEdgesState<Edge>(initialEdges);
+    
+    const nextNodeId = useRef(4);
 
     const onConnect = useCallback(
         (connection: Connection) => {
@@ -58,12 +68,14 @@ function PipelineCanvas() {
     );
 
     const addComponent = (component: PipelineComponent) => {
+        const id = nextNodeId.current++;
+
         const newNode: Node = {
-            id: String(nodeCounter),
+            id: String(id),
 
             position: { 
-                x: 100 + (nodeCounter % 4) * 200, 
-                y: 250 + Math.floor(nodeCounter / 4) * 100,
+                x: 100 + ((id - 4) % 4) * 200, 
+                y: 250 + Math.floor((id - 4) / 4) * 120,
             },
 
             data: { 
@@ -72,28 +84,30 @@ function PipelineCanvas() {
             },
         };
 
-        setNodes((existingNodes) => [
-            ...existingNodes, 
-            newNode,
-        ]);
-
-        setNodeCounter((current) => current + 1);
+        setNodes((existingNodes) => [...existingNodes, newNode]);
     };
 
     return (
         <div className="pipeline-workspace">
-            <ReactFlow
-                nodes={nodes}
-                edges={edges}
-                onNodesChange={onNodesChange}
-                onEdgesChange={onEdgesChange}
-                onConnect={onConnect}
-                fitView
-            >
-                <Background />
-                <Controls />
-                <MiniMap />
-            </ReactFlow>
+            
+            {/* Component Library Sidebar */}
+            <ComponentSidebar onAddComponent={addComponent} />
+            
+            {/* Interactive Architecture Canvas */}
+            <div className="pipeline-canvas">
+                <ReactFlow
+                    nodes={nodes}
+                    edges={edges}
+                    onNodesChange={onNodesChange}
+                    onEdgesChange={onEdgesChange}
+                    onConnect={onConnect}
+                    fitView
+                >
+                    <Background />
+                    <Controls />
+                    <MiniMap />
+                </ReactFlow>
+            </div>
         </div>
     );
 }

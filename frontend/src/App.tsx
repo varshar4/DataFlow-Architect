@@ -1,4 +1,5 @@
 import "./App.css";
+import PipelineCanvas from "./components/PipelineCanvas";
 
 function App() {
   return (
@@ -29,6 +30,16 @@ function App() {
         >
           Create New Pipeline
         </button>
+      </section>
+
+      <section className="pipeline-section">
+        <h2>Visual Pipeline Designer</h2>
+
+        <p>
+          Drag components around and connct them to design your data architecture.
+        </p>
+
+        <PipelineCanvas />
       </section>
 
       {/* Feature Cards */}

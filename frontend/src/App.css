@@ -93,7 +93,7 @@
 }
 
 .feature-card h3 {
-  color: #1d4ed8
+  color: #1d4ed8;
   margin-bottom: 12px;
 }
 
@@ -123,3 +123,27 @@
     padding: 20px 15px;
   }
 }
+
+/* Pipeline Designer */
+.pipeline-section {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  margin-bottom: 30px;
+  border: 1px solid #e2e8f0
+}
+
+.pipeline-section h2 {
+  color: #172554;
+  margin-bottom: 10px;
+}
+
+.pipeline-section p {
+  color: #64748b;
+  margin-bottom: 20px;
+}
+
+.react-flow {
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+} 

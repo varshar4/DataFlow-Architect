@@ -3,7 +3,7 @@
 cd into frontend\
 npm run build\
 npm run lint\
-npm run dev\
+npm run dev
 
 Access at http://localhost:5173/
 \

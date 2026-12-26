@@ -1,4 +1,4 @@
-import { useCallback, useRef } from "react";
+import { useCallback, useRef, useState } from "react";
 
 import {
     ReactFlow,
@@ -15,6 +15,7 @@ import {
 import "@xyflow/react/dist/style.css";
 
 import ComponentSidebar from "./ComponentSidebar";
+import NodeConfigPanel from "./NodeConfigPanel";
 import ArchitectureNode from "../nodes/ArchitectureNode";
 
 import type { ArchitectureNodeType } from "../nodes/ArchitectureNode";
@@ -41,6 +42,7 @@ function createArchitectureNode(
         data: {
             label: component.label,
             category: component.category,
+            componentType: component.type,
             description: component.description,
             icon: component.icon,
         },
@@ -64,8 +66,12 @@ function PipelineCanvas() {
     const [nodes, setNodes, onNodesChange] = useNodesState<ArchitectureNodeType>(initialNodes);
     
     const [edges, setEdges, onEdgesChange] = useEdgesState(initialEdges);
+
+    const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
     
     const nextNodeId = useRef(4);
+
+    const selectedNode = nodes.find((node) => node.id === selectedNodeId) ?? null;
 
     // Connect nodes
     const onConnect = useCallback(
@@ -91,6 +97,33 @@ function PipelineCanvas() {
         setNodes((existingNodes) => [...existingNodes, newNode]);
     };
 
+    const updateNode = (
+        nodeId: string,
+        updates: {
+            label?: string;
+            description?: string;
+        }
+    ) => {
+        setNodes((existingNodes) =>
+            existingNodes.map((node) =>
+                node.id === nodeId
+                    ? {
+                        ...node,
+                        data: {
+                            ...node.data,
+                            ...updates,
+                        },
+                    }
+                : node
+            )
+        );
+    };
+
+    // Close the config panel
+    const closeConfigPanel = () => {
+        setSelectedNodeId(null);
+    };
+
     return (
         <div className="pipeline-workspace">
             
@@ -99,13 +132,17 @@ function PipelineCanvas() {
             
             {/* Interactive Architecture Canvas */}
             <div className="pipeline-canvas">
-                <ReactFlow
+                <ReactFlow<ArchitectureNodeType, Edge>
                     nodes={nodes}
                     edges={edges}
                     nodeTypes={nodeTypes}
                     onNodesChange={onNodesChange}
                     onEdgesChange={onEdgesChange}
                     onConnect={onConnect}
+                    onNodeClick={(_, node) =>
+                        setSelectedNodeId(node.id)
+                    }
+                    onPaneClick={closeConfigPanel}
                     fitView
                 >
                     <Background />
@@ -113,6 +150,14 @@ function PipelineCanvas() {
                     <MiniMap />
                 </ReactFlow>
             </div>
+
+            {selectedNode && (
+                <NodeConfigPanel   
+                    selectedNode={selectedNode}
+                    onUpdateNode={updateNode}
+                    onClose={closeConfigPanel}
+                />
+            )}
         </div>
     );
 }

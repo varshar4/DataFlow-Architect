@@ -5,7 +5,10 @@ import {
     type NodeProps,
 } from "@xyflow/react";
 
-import type { PipelineCategory } from "../types/pipeline";
+import type { 
+    PipelineCategory,
+    PipelineComponentType
+} from "../types/pipeline";
 
 import "./ArchitectureNode.css";
 
@@ -13,6 +16,7 @@ export type ArchitectureNodeData = {
     [key: string]: unknown;
     label: string;
     category: PipelineCategory;
+    componentType: PipelineComponentType;
     description: string;
     icon: string;
 };

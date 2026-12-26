@@ -238,3 +238,85 @@
     min-height: 0;
   }
 }
+
+.node-config-panel {
+  width: 280px;
+  flex-shrink: 0;
+  background: #ffffff;
+  border-left: 1px solid #e2e8f0;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.config-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.config-header h3 {
+  margin: 0;
+  color: #172554;
+  font-size: 16px;
+}
+
+.config-close {
+  background: transparent;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: #64748b;
+}
+
+.config-field {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 18px;
+}
+
+.config-field label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #475569;
+  margin-bottom: 6px;
+}
+
+.config-field input, .config-field textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.config-field input:focus, .config-field textarea:focus {
+  outline: 2px solid #2563eb;
+  border-color: #2563db;
+}
+
+.config-field input:disabled {
+  background-color: #f1f5f9;
+  color: #64748b;
+}
+
+/* Responsive Configuration Panel */
+
+@media (max-width: 900px) {
+  .pipeline-workspace {
+    flex-wrap: wrap;
+    height: auto;
+    min-height: 650px;
+  }
+
+  .pipeline-canvas {
+    height: 500px;
+  }
+
+  .node-config-panel {
+    width: 100%;
+    border-left: none;
+    border-top: 1px solid #e2e8f0;
+  }
+}

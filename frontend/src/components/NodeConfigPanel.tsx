@@ -1,5 +1,4 @@
 import type { ArchitectureNodeType } from "../nodes/ArchitectureNode";
-import ArchitectureNode from "../nodes/ArchitectureNode";
 
 interface NodeConfigPanelProps {
     selectedNode: ArchitectureNodeType | null;

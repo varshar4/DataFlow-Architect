@@ -320,3 +320,58 @@
     border-top: 1px solid #e2e8f0;
   }
 }
+
+/* Pipeline Container */
+
+.pipeline-container {
+  width: 100%;
+}
+
+/* Pipeline Toolbar */
+
+.pipeline-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.pipeline-toolbar h3 {
+  color: #172554;
+  margin: 0;
+}
+
+/* Clear Pipeline Button */
+
+.clear-pipeline-button {
+  background: #fee2e2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  padding: 10px 16px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.clear-pipeline-button:hover {
+  background: #fecaca;
+}
+
+/* Delete Node Button */
+
+.delete-node-button {
+  width: 100%;
+  background: #dc2626;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  margin-top: 15px;
+}
+
+.delete-node-button:hover {
+  background: #b91c1d;
+}

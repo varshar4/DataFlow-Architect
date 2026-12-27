@@ -11,12 +11,15 @@ interface NodeConfigPanelProps {
         }
     ) => void;
 
+    onDeleteNode: (nodeId: string) => void;
+
     onClose: () => void;
 }
 
 function NodeConfigPanel({
     selectedNode,
     onUpdateNode,
+    onDeleteNode,
     onClose,
 }: NodeConfigPanelProps) {
     if (!selectedNode) {
@@ -97,6 +100,14 @@ function NodeConfigPanel({
                     }
                 />
             </div>
+
+            <button
+                type="button"
+                className="delete-node-button"
+                onClick= {() => onDeleteNode(selectedNode.id)}
+            >
+                Delete Component
+            </button>
         </aside>
     )
 }

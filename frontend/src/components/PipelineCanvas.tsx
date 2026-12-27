@@ -119,45 +119,93 @@ function PipelineCanvas() {
         );
     };
 
+    const deleteNode = (nodeId: string) => {
+        // Remove the selected node
+        setNodes((existingNodes) =>
+            existingNodes.filter((node) => node.id !== nodeId)
+        );
+
+        // Remove connections involving the deleted node
+        setEdges((existingEdges) =>
+            existingEdges.filter(
+                (edge) => 
+                    edge.source !== nodeId && edge.target !== nodeId
+            )
+        );
+
+        // Close the configuration panel
+        setSelectedNodeId(null);
+    }
+
+    const clearPipeline = () => {
+        const confirmed = window.confirm(
+            "Are you sure you want to clear the entire pipeline?"
+        );
+
+        if (!confirmed) {
+            return;
+        }
+
+        setNodes([]);
+        setEdges([]);
+        setSelectedNodeId(null);
+    };
+
     // Close the config panel
     const closeConfigPanel = () => {
         setSelectedNodeId(null);
     };
 
     return (
-        <div className="pipeline-workspace">
-            
-            {/* Component Library Sidebar */}
-            <ComponentSidebar onAddComponent={addComponent} />
-            
-            {/* Interactive Architecture Canvas */}
-            <div className="pipeline-canvas">
-                <ReactFlow<ArchitectureNodeType, Edge>
-                    nodes={nodes}
-                    edges={edges}
-                    nodeTypes={nodeTypes}
-                    onNodesChange={onNodesChange}
-                    onEdgesChange={onEdgesChange}
-                    onConnect={onConnect}
-                    onNodeClick={(_, node) =>
-                        setSelectedNodeId(node.id)
-                    }
-                    onPaneClick={closeConfigPanel}
-                    fitView
+        <div className="pipeline-container">
+
+            <div className="pipeline-toolbar">
+                <h3>Pipeline Designer</h3>
+
+                <button
+                    type="button"
+                    className="clear-pipeline-button"
+                    onClick={clearPipeline}
                 >
-                    <Background />
-                    <Controls />
-                    <MiniMap />
-                </ReactFlow>
+                    Clear Pipeline
+                </button>
             </div>
 
-            {selectedNode && (
-                <NodeConfigPanel   
-                    selectedNode={selectedNode}
-                    onUpdateNode={updateNode}
-                    onClose={closeConfigPanel}
-                />
-            )}
+            <div className="pipeline-workspace">
+                
+                {/* Component Library Sidebar */}
+                <ComponentSidebar onAddComponent={addComponent} />
+                
+                {/* Interactive Architecture Canvas */}
+                <div className="pipeline-canvas">
+                    <ReactFlow<ArchitectureNodeType, Edge>
+                        nodes={nodes}
+                        edges={edges}
+                        nodeTypes={nodeTypes}
+                        onNodesChange={onNodesChange}
+                        onEdgesChange={onEdgesChange}
+                        onConnect={onConnect}
+                        onNodeClick={(_, node) =>
+                            setSelectedNodeId(node.id)
+                        }
+                        onPaneClick={closeConfigPanel}
+                        fitView
+                    >
+                        <Background />
+                        <Controls />
+                        <MiniMap />
+                    </ReactFlow>
+                </div>
+
+                {selectedNode && (
+                    <NodeConfigPanel   
+                        selectedNode={selectedNode}
+                        onUpdateNode={updateNode}
+                        onDeleteNode={deleteNode}
+                        onClose={closeConfigPanel}
+                    />
+                )}
+            </div>
         </div>
     );
 }

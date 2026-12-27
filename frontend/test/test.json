@@ -1,0 +1,4 @@
+{
+    "hello": "world",
+    "_comment": "this import should be rejected"
+}

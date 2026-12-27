@@ -1,4 +1,9 @@
-import { useCallback, useRef, useState } from "react";
+import { 
+    useCallback, 
+    useRef, 
+    useState,
+    type ChangeEvent,
+} from "react";
 
 import {
     ReactFlow,
@@ -24,6 +29,7 @@ import type { PipelineComponent } from "../types/pipeline";
 import { componentLibrary } from "../utils/componentLibrary";
 
 import type { PipelineFile } from "../types/pipelineFile";
+import { validatePipelineFile } from "../utils/validatePipelineFiles";
 
 // Register custom node types
 const nodeTypes = {
@@ -183,6 +189,54 @@ function PipelineCanvas() {
         URL.revokeObjectURL(url);
     };
 
+    const importPipeline = async (
+        event: ChangeEvent<HTMLInputElement>
+    ) => {
+        const file = event.target.files?.[0];
+
+        if (!file) {
+            return;
+        }
+
+        try {
+            const fileContent = await file.text();
+
+            const parsedData: unknown = JSON.parse(fileContent);
+
+            if (!validatePipelineFile(parsedData)) {
+                window.alert("Invalid pipeline file. Please upload a valid DataFlow Architect JSON file.");
+                return;
+            }
+
+            const confirmed = window.confirm("Importing this file will replace your current pipeline. Continue?");
+
+            if (!confirmed) { return; }
+
+            setNodes(parsedData.nodes);
+            setEdges(parsedData.edges);
+            setSelectedNodeId(null);
+
+            const highestNodeId = parsedData.nodes.reduce(
+                (highest, node) => {
+                    const numericId = Number(node.id);
+
+                    return Number.isFinite(numericId) ? Math.max(highest, numericId) : highest;
+                },
+                0
+            );
+
+            nextNodeId.current = highestNodeId + 1;
+
+            window.alert("Pipeline imported successfully!");
+        } catch (error) {
+            console.error("Pipeline import failed: ", error);
+
+            window.alert("Unable to read this file. Please check that it contains valid JSON.");
+        } finally {
+            event.target.value = "";
+        }
+    };
+
     // Close the config panel
     const closeConfigPanel = () => {
         setSelectedNodeId(null);
@@ -195,6 +249,17 @@ function PipelineCanvas() {
                 <h3>Pipeline Designer</h3>
 
                 <div className="pipeline-actions">
+                    <label className="import-pipeline-button">
+                        Import JSON
+
+                        <input 
+                            type="file"
+                            accept=".json,application/json"
+                            onChange={importPipeline}
+                            hidden
+                        />
+                    </label>
+
                     <button
                         type="button"
                         className="export-pipeline-button"

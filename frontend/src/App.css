@@ -395,3 +395,21 @@
 .export-pipeline-button:hover{
   background-color: #1d4ed8;
 }
+
+.import-pipeline-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #059669;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.import-pipeline-button:hover {
+  background-color: #047857;
+}

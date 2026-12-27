@@ -375,3 +375,23 @@
 .delete-node-button:hover {
   background: #b91c1d;
 }
+
+.pipeline-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.export-pipeline-button {
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.export-pipeline-button:hover{
+  background-color: #1d4ed8;
+}

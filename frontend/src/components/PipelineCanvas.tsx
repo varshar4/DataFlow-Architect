@@ -23,6 +23,8 @@ import type { PipelineComponent } from "../types/pipeline";
 
 import { componentLibrary } from "../utils/componentLibrary";
 
+import type { PipelineFile } from "../types/pipelineFile";
+
 // Register custom node types
 const nodeTypes = {
     architecture: ArchitectureNode,
@@ -151,6 +153,36 @@ function PipelineCanvas() {
         setSelectedNodeId(null);
     };
 
+    const exportPipeline = () => {
+        const pipelineData: PipelineFile = {
+            version: "1.0",
+            name: "My Data Pipeline",
+            createdAt: new Date().toISOString(),
+            nodes: nodes,
+            edges: edges,
+        };
+
+        const json = JSON.stringify(pipelineData, null, 2);
+
+        const blob = new Blob([json], {
+            type: "application/json",
+        });
+
+        const url = URL.createObjectURL(blob);
+
+        const link = document.createElement("a");
+
+        link.href = url;
+        link.download = "dataflow-pipeline.json";
+
+        document.body.appendChild(link);
+
+        link.click();
+        link.remove();
+
+        URL.revokeObjectURL(url);
+    };
+
     // Close the config panel
     const closeConfigPanel = () => {
         setSelectedNodeId(null);
@@ -162,13 +194,23 @@ function PipelineCanvas() {
             <div className="pipeline-toolbar">
                 <h3>Pipeline Designer</h3>
 
-                <button
-                    type="button"
-                    className="clear-pipeline-button"
-                    onClick={clearPipeline}
-                >
-                    Clear Pipeline
-                </button>
+                <div className="pipeline-actions">
+                    <button
+                        type="button"
+                        className="export-pipeline-button"
+                        onClick={exportPipeline}
+                    >
+                        Export JSON
+                    </button>
+
+                    <button
+                        type="button"
+                        className="clear-pipeline-button"
+                        onClick={clearPipeline}
+                    >
+                        Clear Pipeline
+                    </button>
+                </div>
             </div>
 
             <div className="pipeline-workspace">

@@ -1,5 +1,6 @@
 import { 
     useCallback, 
+    useEffect,
     useRef, 
     useState,
     type ChangeEvent,
@@ -30,6 +31,10 @@ import { componentLibrary } from "../utils/componentLibrary";
 
 import type { PipelineFile } from "../types/pipelineFile";
 import { validatePipelineFile } from "../utils/validatePipelineFiles";
+
+import ValidationPanel from "./ValidationPanel";
+import { validateArchitecture } from "../utils/validateArchitecture";
+import type { ValidationResult } from "../types/validation";
 
 // Register custom node types
 const nodeTypes = {
@@ -80,6 +85,8 @@ function PipelineCanvas() {
     const nextNodeId = useRef(4);
 
     const selectedNode = nodes.find((node) => node.id === selectedNodeId) ?? null;
+
+    const [validationResult, setValidationResult] = useState<ValidationResult | null>(null);
 
     // Connect nodes
     const onConnect = useCallback(
@@ -237,6 +244,15 @@ function PipelineCanvas() {
         }
     };
 
+    const runValidation = () = {
+        const result = validateArchitecture(nodes, edges);
+        setValidationResult(result);
+    };
+
+    useEffect(() => {
+        setValidationResult(null);
+    }, [nodes, edges]);
+
     // Close the config panel
     const closeConfigPanel = () => {
         setSelectedNodeId(null);
@@ -275,6 +291,14 @@ function PipelineCanvas() {
                     >
                         Clear Pipeline
                     </button>
+
+                    <button
+                        type="button"
+                        className="validate-architecture-button"
+                        onClick={runValidation}
+                    >
+                        Validate Architecture
+                    </button>
                 </div>
             </div>
 
@@ -303,6 +327,13 @@ function PipelineCanvas() {
                         <MiniMap />
                     </ReactFlow>
                 </div>
+
+                {validationResult && (
+                    <ValidationPanel
+                        result={validationResult}
+                        onClose={() => setValidationResult(null)}
+                    />
+                )}
 
                 {selectedNode && (
                     <NodeConfigPanel   
